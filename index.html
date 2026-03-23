@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rapport Hebdomadaire — METAFORE</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --aman: #FEF9F3;
+  --aman-dark: #F2E9DA;
+  --anthracite: #2D2D2D;
+  --anthracite-light: #666;
+  --grenat: #582017;
+  --grenat-pale: #F5EDEA;
+  --foret: #4B5B2B;
+  --foret-pale: #EDF2E4;
+  --or: #B8892E;
+  --or-pale: #FBF4E3;
+  --sep: rgba(45,45,45,0.1);
+  --shadow: 0 1px 8px rgba(45,45,45,0.07);
+  --radius: 10px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--aman);
+  color: var(--anthracite);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* BANNER */
+.banner {
+  background: var(--grenat);
+  padding: 28px 40px 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.banner h1 {
+  font-family: 'Cormorant SC', serif;
+  font-size: 3rem;
+  font-weight: 300;
+  color: #fff;
+  letter-spacing: 0.18em;
+  line-height: 1;
+}
+.banner .sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  margin-top: 5px;
+  font-style: italic;
+}
+.banner-right { text-align: right; }
+.week-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+.banner-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.85);
+}
+
+.body { padding: 28px 40px 40px; }
+
+/* LOADING */
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--anthracite-light);
+}
+.spinner {
+  width: 40px; height: 40px;
+  border: 3px solid var(--sep);
+  border-top-color: var(--grenat);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 16px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.error-box {
+  background: var(--grenat-pale);
+  border: 1px solid rgba(88,32,23,0.2);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  color: var(--grenat);
+  margin-bottom: 20px;
+}
+
+/* SECTION */
+.section-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--anthracite-light);
+  margin: 28px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--sep);
+}
+
+/* KPI */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.kpi-card {
+  background: #fff;
+  border: 1px solid var(--sep);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.kpi-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.kpi-card.grenat::after { background: var(--grenat); }
+.kpi-card.foret::after  { background: var(--foret); }
+.kpi-card.or::after     { background: var(--or); }
+.kpi-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--anthracite-light);
+  margin-bottom: 8px;
+}
+.kpi-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 500;
+  line-height: 1;
+}
+.kpi-card.grenat .kpi-val { color: var(--grenat); }
+.kpi-card.foret  .kpi-val { color: var(--foret); }
+.kpi-card.or     .kpi-val { color: var(--or); }
+.kpi-note { font-size: 0.72rem; color: var(--anthracite-light); margin-top: 6px; }
+.ht-label {
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; background: var(--aman-dark);
+  color: var(--anthracite-light); border-radius: 3px;
+  padding: 1px 5px; vertical-align: middle; margin-left: 4px;
+}
+
+/* TABLE CARD */
+.card {
+  background: #fff;
+  border: 1px solid var(--sep);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+thead tr { background: var(--aman-dark); }
+th {
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--anthracite-light);
+  border-bottom: 1px solid var(--sep);
+  white-space: nowrap;
+}
+th.r { text-align: right; }
+td {
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(45,45,45,0.05);
+  vertical-align: middle;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(254,249,243,0.6); }
+td.r { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+.total-row td {
+  font-weight: 700;
+  background: var(--grenat-pale) !important;
+  color: var(--grenat);
+  border-top: 1.5px solid rgba(88,32,23,0.12);
+}
+
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 2px 9px; border-radius: 20px;
+  font-size: 0.72rem; font-weight: 600;
+}
+.scroll-inner { max-height: 400px; overflow-y: auto; }
+.scroll-inner::-webkit-scrollbar { width: 4px; }
+.scroll-inner::-webkit-scrollbar-thumb { background: rgba(88,32,23,0.2); border-radius: 2px; }
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 24px 40px 28px;
+  border-top: 1px solid var(--sep);
+  margin-top: 12px;
+}
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; color: var(--grenat);
+  font-style: italic; display: block; margin-bottom: 4px;
+}
+.footer-meta { font-size: 0.7rem; color: var(--anthracite-light); }
+
+.zero { color: rgba(45,45,45,0.25); }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <div>
+    <h1>METAFORE</h1>
+    <div class="sub">Meetings &bull; Events &bull; Seminars</div>
+  </div>
+  <div class="banner-right">
+    <div class="week-badge" id="week-badge">Chargement...</div>
+    <div class="banner-date" id="banner-date"></div>
+  </div>
+</div>
+
+<div class="body">
+  <div id="content">
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Connexion à Lab Event...</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <span class="footer-brand">Metafore</span>
+  <span class="footer-meta" id="footer-meta">Rapport généré automatiquement depuis Lab Event</span>
+</div>
+
+<script>
+const COLORS = {
+  barbara: { bg:'#EDF2E4', color:'#4B5B2B', border:'rgba(75,91,43,0.2)' },
+  marion:  { bg:'#EAF3FB', color:'#1A5F8A', border:'rgba(26,95,138,0.2)' },
+  anais:   { bg:'#F5EDEA', color:'#582017', border:'rgba(88,32,23,0.2)' },
+  morgane: { bg:'#EAF3FB', color:'#1A5F8A', border:'rgba(26,95,138,0.2)' },
+  aicha:   { bg:'#F5EDEA', color:'#582017', border:'rgba(88,32,23,0.2)' },
+  ambre:   { bg:'#FBF4E3', color:'#7A5B10', border:'rgba(196,154,58,0.25)' },
+  default: { bg:'#F1EFE8', color:'#5F5E5A', border:'rgba(45,45,45,0.15)' }
+};
+
+function getColor(name) {
+  if (!name) return COLORS.default;
+  const n = name.toLowerCase();
+  if (n.includes('barbara') || n.includes('duval')) return COLORS.barbara;
+  if (n.includes('marion') || n.includes('hazarosoff')) return COLORS.marion;
+  if (n.includes('anaïs') || n.includes('anais') || n.includes('deloisy')) return COLORS.anais;
+  if (n.includes('morgane') || n.includes('merah')) return COLORS.morgane;
+  if (n.includes('aicha') || n.includes('moujtazi')) return COLORS.aicha;
+  if (n.includes('ambre') || n.includes('lafeuillade')) return COLORS.ambre;
+  return COLORS.default;
+}
+
+function badge(name) {
+  const c = getColor(name);
+  const short = name ? name.split(' ')[0] : '—';
+  return `<span class="badge" style="background:${c.bg};color:${c.color};border:1px solid ${c.border}">${short}</span>`;
+}
+
+function fmt(n) {
+  if (!n && n !== 0) return '—';
+  return new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(n) + ' €';
+}
+
+function getWeekNumber(d) {
+  const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const dayNum = date.getUTCDay() || 7;
+  date.setUTCDate(date.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+  return Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
+}
+
+function renderReport(data) {
+  const now = new Date();
+  const weekNum = getWeekNumber(now);
+  document.getElementById('week-badge').textContent = `Semaine ${weekNum} — ${now.getFullYear()}`;
+
+  const start = new Date(data.weekStart);
+  const end = new Date(data.weekEnd);
+  const fmtDate = (d) => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+  document.getElementById('banner-date').textContent = `${fmtDate(start)} au ${fmtDate(end)}`;
+  document.getElementById('footer-meta').textContent = `Rapport hebdomadaire Semaine ${weekNum} — Généré le ${now.toLocaleDateString('fr-FR')}`;
+
+  // Traitement des devis signés de la semaine
+  const quotes = Array.isArray(data.quotes?.data) ? data.quotes.data : 
+                 Array.isArray(data.quotes) ? data.quotes : [];
+  
+  const pipeline = Array.isArray(data.pipeline?.data) ? data.pipeline.data :
+                   Array.isArray(data.pipeline) ? data.pipeline : [];
+
+  const events = Array.isArray(data.events?.data) ? data.events.data :
+                 Array.isArray(data.events) ? data.events : [];
+
+  // KPIs
+  const signedCount = quotes.length;
+  const signedAmount = quotes.reduce((sum, q) => sum + (parseFloat(q.total_ht || q.amount || q.total || 0)), 0);
+  const pipelineAmount = pipeline.reduce((sum, q) => sum + (parseFloat(q.total_ht || q.amount || q.total || 0)), 0);
+
+  // Répartition par commercial
+  const byCommercial = {};
+  quotes.forEach(q => {
+    const name = q.commercial || q.member || q.member_name || 'Inconnu';
+    if (!byCommercial[name]) byCommercial[name] = { count: 0, amount: 0 };
+    byCommercial[name].count++;
+    byCommercial[name].amount += parseFloat(q.total_ht || q.amount || q.total || 0);
+  });
+
+  const html = `
+    <div class="section-title">Performance de la semaine</div>
+    <div class="kpi-grid">
+      <div class="kpi-card grenat">
+        <div class="kpi-tag">Devis signés</div>
+        <div class="kpi-val">${signedCount}</div>
+        <div class="kpi-note">contrats conclus sur la semaine</div>
+      </div>
+      <div class="kpi-card foret">
+        <div class="kpi-tag">CA signé <span class="ht-label">HT</span></div>
+        <div class="kpi-val">${fmt(signedAmount)}</div>
+        <div class="kpi-note">chiffre d'affaires hors taxes</div>
+      </div>
+      <div class="kpi-card or">
+        <div class="kpi-tag">Pipeline <span class="ht-label">HT</span></div>
+        <div class="kpi-val">${fmt(pipelineAmount)}</div>
+        <div class="kpi-note">${pipeline.length} devis en cours</div>
+      </div>
+    </div>
+
+    <div class="section-title">Répartition par commercial</div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Commercial</th>
+            <th class="r">Devis signés</th>
+            <th class="r">CA signé HT</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${Object.entries(byCommercial).length > 0 
+            ? Object.entries(byCommercial).sort((a,b) => b[1].amount - a[1].amount).map(([name, d]) => `
+              <tr>
+                <td>${badge(name)}</td>
+                <td class="r">${d.count}</td>
+                <td class="r">${fmt(d.amount)}</td>
+              </tr>`).join('')
+            : '<tr><td colspan="3" style="text-align:center;color:#999;padding:20px">Aucun devis signé cette semaine</td></tr>'
+          }
+          ${Object.keys(byCommercial).length > 1 ? `
+          <tr class="total-row">
+            <td>Total</td>
+            <td class="r">${signedCount}</td>
+            <td class="r">${fmt(signedAmount)}</td>
+          </tr>` : ''}
+        </tbody>
+      </table>
+    </div>
+
+    ${quotes.length > 0 ? `
+    <div class="section-title">Devis signés Semaine ${weekNum} — ${signedCount} contrats</div>
+    <div class="card">
+      <div class="scroll-inner">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Projet</th><th class="r">CA HT</th><th>Commercial</th></tr>
+          </thead>
+          <tbody>
+            ${quotes.map(q => `
+              <tr>
+                <td>${q.created_at ? new Date(q.created_at).toLocaleDateString('fr-FR') : '—'}</td>
+                <td>${q.event_name || q.title || q.name || '—'}</td>
+                <td class="r">${fmt(q.total_ht || q.amount || q.total)}</td>
+                <td>${badge(q.commercial || q.member || q.member_name)}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>` : ''}
+
+    ${pipeline.length > 0 ? `
+    <div class="section-title">Devis en cours — Pipeline HT</div>
+    <div class="card">
+      <div class="scroll-inner">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Projet</th><th class="r">CA HT</th><th>Commercial</th></tr>
+          </thead>
+          <tbody>
+            ${pipeline.slice(0, 100).map(q => `
+              <tr>
+                <td>${q.created_at ? new Date(q.created_at).toLocaleDateString('fr-FR') : '—'}</td>
+                <td>${q.event_name || q.title || q.name || '—'}</td>
+                <td class="r">${fmt(q.total_ht || q.amount || q.total)}</td>
+                <td>${badge(q.commercial || q.member || q.member_name)}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>` : ''}
+  `;
+
+  document.getElementById('content').innerHTML = html;
+}
+
+function renderError(msg) {
+  document.getElementById('content').innerHTML = `
+    <div class="error-box">
+      <strong>Erreur de connexion à Lab Event</strong><br>
+      ${msg}<br><br>
+      <small>Vérifiez que la clé API LAB_EVENT_TOKEN est correctement configurée dans Netlify.</small>
+    </div>`;
+}
+
+// Appel de la Netlify Function
+fetch('/.netlify/functions/labevent')
+  .then(r => r.json())
+  .then(data => {
+    if (data.error) renderError(data.error);
+    else renderReport(data);
+  })
+  .catch(err => renderError(err.message));
+</script>
+</body>
+</html>
